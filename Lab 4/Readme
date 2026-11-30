@@ -1,0 +1,28 @@
+1. Objectives
+  •	To understand the basic concepts of lexical analysis and syntax analysis.
+  •	To learn how to use Flex for identifying different tokens.
+  •	To implement a parser using Bison.
+  •	To define and implement a Context-Free Grammar (CFG) using Bison.
+  •	To validate arithmetic expressions according to the given grammar.
+  •	To understand the interaction between the lexical analyzer and the syntax analyzer.
+2. Theory
+Lexical Analysis is the first phase of a compiler. It reads the source program character by character and groups them into meaningful units called tokens. These tokens may represent identifiers, keywords, operators, numbers, and symbols. The lexical analyzer also removes unnecessary spaces and identifies invalid characters. In this experiment, Flex is used to recognize digits, addition operators (+), and multiplication operators (*). It returns the corresponding token names to the parser.
+Syntax Analysis is the second phase of a compiler. It checks whether the sequence of tokens follows the grammatical rules of a programming language. The syntax analyzer receives tokens from the lexical analyzer and checks their arrangement according to a Context-Free Grammar. In this experiment, Bison is used to implement the parser. It checks whether an arithmetic expression follows the given grammar and reports whether the expression is syntactically valid or invalid.
+A Context-Free Grammar (CFG) is a formal grammar used to describe the syntax of a programming language. It consists of terminals, non-terminals, production rules, and a starting symbol. In this experiment, the following CFG is used to validate arithmetic expressions:
+  E → E + T | T
+  T → T * F | F
+  F → digit
+Here, E represents an expression, T represents a term, and F represents a factor. The grammar defines that an expression can contain addition operations, while a term can contain multiplication operations. A factor represents a single digit. This grammar also establishes operator precedence, where multiplication has higher precedence than addition.
+Flex is a lexical analyzer generator used to create a scanner from a set of regular expression rules. It reads an input string and identifies different patterns according to the defined rules. Each recognized pattern can return a specific token to the parser. In this experiment, Flex recognizes digits, addition operators, multiplication operators, and whitespace. It returns DIGIT, PLUS, and MULTIPLY tokens to the Bison parser.
+Bison is a parser generator that creates a syntax analyzer from a Context-Free Grammar. It uses production rules to determine whether an input expression follows the specified grammar. Bison receives tokens from the Flex-generated lexical analyzer and checks their sequence. In this experiment, Bison implements the given CFG using grammar production rules. If the expression follows the grammar, it accepts the input; otherwise, it reports a syntax error.
+Flex and Bison work together to perform syntax validation. First, Flex reads the input and converts the characters into tokens. Then, these tokens are passed to the Bison parser through the yylex() function. Bison checks the received tokens according to the defined grammar. If the expression is valid, the parser successfully accepts it. Otherwise, it generates a syntax error. This combination provides an effective way to implement a simple compiler front-end.
+
+3. Required Tools / Software
+•	Operating System: Windows / Linux
+•	Flex (Fast Lexical Analyzer Generator)
+•	GNU Bison (Parser Generator)
+•	GCC Compiler
+•	Visual Studio Code (Code Editor)
+
+6. Discussion
+In this experiment, a complete parser was designed and implemented using Flex and Bison. Flex was used to identify different tokens, such as digits, addition operators, and multiplication operators. These tokens were then passed to the Bison parser. Bison implemented the given Context-Free Grammar (CFG) and checked the syntax of arithmetic expressions. The grammar successfully established the precedence of multiplication over addition. Different valid and invalid expressions were tested to verify the functionality of the parser. Valid expressions were accepted, while invalid expressions generated syntax errors. Through this experiment, we learned how lexical analysis and syntax analysis work together and gained practical knowledge of implementing a simple parser using Flex and Bison.
